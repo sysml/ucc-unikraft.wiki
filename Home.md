@@ -28,12 +28,34 @@ my-workspace/
 └── unikraft/
 ```
 
-Clone the following repositories with Git (`git clone <URL>`):
+Clone the following repositories with Git (`git clone <URL> <DESTINATION PATH>`):
 * Unikraft base repository directly under your workspace root: 
   Use this [fork](https://github.com/sysml/ucc-unikraft) of the [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/unikraft.git;a=summary) for this tutorial.
 * External libraries into a `libs` subdirectory:
   * newlib: [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/libs/newlib.git;a=summary)
   * lwip: Use this [fork](https://github.com/sysml/ucc-lwip) of the [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/libs/lwip.git;a=summary)
 * Applications into a `apps` subdirectory:
-  * helloworld example: [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/apps/helloworld.git;a=summary)
-  * webserver example: [GitHub](https://github.com/sysml/ucc-webserver)
+  * helloworld: [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/apps/helloworld.git;a=summary)
+  * webserver: [GitHub](https://github.com/sysml/ucc-webserver)
+
+Make sure that the directory structure under your workspace is exactly the same as shown in the overview ahead (e.g., call the folder of the cloned Unikraft repository `unikraft`)
+
+## Your first Unikernel
+
+### Configuring
+After you cloned the repos, go to the `helloworld` application and run `make menuconfig` for running the configuration. Unikraft uses the same configuration system as the Linux kernel (Kconfig). We will build Unikraft images for Xen, KVM, and Linux, so first step would be to go to `Platform Configuration` menu and make the following changes:
+* select `Xen guest image`
+* select `KVM guest`
+* select `Linux user space`
+Under `Library configuration` we also need to choose a scheduler: select `ukschedcoop`.
+
+### Building
+Afterwards, save your configuration and build the image with typing `make`. The build system will create three binaries, one for each platform:
+```
+$> ls -sh build/
+ [...]
+ 88K helloworld_kvm-x86_64
+ 40K helloworld_linuxu-x86_64
+ 72K helloworld_xen-x86_64
+ [...]
+```
