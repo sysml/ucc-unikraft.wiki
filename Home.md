@@ -85,3 +85,16 @@ With the `-D` parameter you can have a look to the `qemu` command line that is g
 $> xen-guest -k helloworld_xen-x86_64
 ```
 The parameter `-D` is showing you the generated `xl` machine configuration by the script.
+
+### Modifying
+
+After `Hello world!` is printed, our Unikernel is shutting down directly. We do not have a chance to see that a VM was actually created, so lets modify the source code. Open `main.c` your favorit editor (`nano`, `vim`, `emacs`) and add the following busy loop accordingly within the `main` function:
+```
+for (;;);
+```
+
+Rebuild the images with `make` and execute them. The shell prompt should not return. With a second shell your can check that the Unikernel is still executing:
+* Use `top` or `htop` for Linux and KVM.
+* Use `xl top` in Xen.
+
+_Note_: You can terminate the KVM and Linux Unikernel with `CTRL` + `C`. For `xen-guest` it is `CTRL` + `]`.
