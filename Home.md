@@ -156,21 +156,22 @@ Type `make clean` and then `make`. We want to make sure that every object file i
 
 ## Webserver Example
 
-As last item we are going to build a small webserver that replies with a single page. It is using `lwip` for creating a socket and accepting incoming connections. Go to the `webserver` application directory. Have a look to `webserver.c`, it is a really short program and the same as you would write it for Linux user space. As you can see, all its dependencies are defined within `Config.uk`. Having this, there is actually not much left to configure. Mandatory options are locked in `make menuconfig`. We just need to select our target platforms, select network drivers, save the config, and type `make`.
+As last task, we are going to build a small webserver that replies with a single page. It is using `lwip` for creating a socket and accepting incoming connections. Go to the `webserver` application directory. Have a look to `webserver.c`: It is a really short program and looks the same as you would write it for Linux. Its dependencies are defined within `Config.uk`. Having this, there is actually not much left to configure. Mandatory options are locked in `make menuconfig`. We just need to select our target platforms, select network drivers, save the config, and type `make`.
 
 For now, we support virtio for networking only (but more is coming). You can enable the driver by going to the KVM platform configuration and select `Virtio PCI device support` and `Virtio Net device`.
+
 The image can be started on the KVM host. Remember to add a virtual network device attached to the bridge `virbr0`:
 ```bash
 $ kvm-guest -k build/webserver_kvm-x86_64 -b virbr0
 ```
-This Unikernel is querying for an IPv4 address with DHCP. Luckily a DHCP server is running on the testing nodes. It should assign 192.168.1.100 to it.
-In case you enabled `ICMP` in the `lwip` configuration, you are able to ping the host from a second terminal.
+This Unikernel is asking for an IPv4 address with DHCP. Luckily a DHCP server is running on the testing nodes. It should assign 192.168.1.100 to it.
+In case you enabled `ICMP` in the `lwip` configuration, you should be able to ping the host from a second terminal.
 ```bash
 $ ping 192.168.1.100
 ```
-You can also try to enable `Debug messages` in `lwip` and increase the debug output with `ukdebug` (see debugging chapter, we need to enabled all debug messages). With this you are able to have a deep look to the network stack.
+For debugging, you can also try to enable `Debug messages` in `lwip` and increase the debug output with `libukdebug` (see Debugging chapter; we need to enabled all debug messages). With this you are able to have a deeper look to the network stack.
 
-If networking is working well, you can use the text-based browser `lynx` to see the served web page from a second terminal:
+If networking is working well, you can use the text-based browser `lynx` to see the web page served on a second terminal:
 ```bash
 $ lynx 192.168.1.100
 ```
