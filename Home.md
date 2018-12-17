@@ -129,23 +129,29 @@ You will notice that the built Unikernels are bigger than before. Try to run the
 
 ## Debugging
 
-Debugging a Unikernel can be similarly done as when debugging an application. In the following we are looking into print-based debugging and GDB.
+Debugging a Unikernel can be similarly done as when debugging an application. In the following we are looking into print-based debugging and [GDB](https://en.wikipedia.org/wiki/GNU_Debugger).
 
 ### Print-based Debugging
 
-Unikraft supports with a print-based debug system. It can be simply activated and configured with `libukdebug`. Code that shall be debugged with this library have to explicitly use this library. The advantage is that the library is automatically removing all calls from the code as soon as you disable debug printing.
+Unikraft provides support for debug printing with the _internal_ `libukdebug` library. It can be activated with a configuration. Code needs to be instrumented but the advantage is that the library automatically removes all print calls as soon as you disable debug printing.
+
+We enable them by going to `Library Configuration` and `ukdebug`. Here we can change the logging level and enable and disable various types of debugging features (e.g., assertions).
+
+* Change `Debug message level` to have the `Show all types of debug messages` value
+* Enable `Print bottom address of stack in debug messages`
+* Change `Message redirection` to have the `Kernel messages on debug output` value
 
 ### GDB
 
-With support from the virtualization platform and its toolstack (e.g., `qemu` on KVM, `xl` on Xen), a `gdb` process can be attached to the instances. In the following we will try it out with Xen.
+With support from the virtualization platform and its toolstack (e.g., `qemu` on KVM, `xl` on Xen), a `gdb` process can be attached to the instances. In the following we will try it out with Xen:
 
 As first, we must ensure that debug symbols are generated when building Unikraft. For this you have to run `make menuconfig` again and go to the `Build Options` menu. The following needs to be changed:
 * `Optimization level`: No optimizations
 * `Debugging information`: 
   * `Debug information level`: Level 3
-* unselect `Strip final image`
-
+* Unselect `Strip final image`
 Type `make clean` and then `make`. We want to make sure that every object file is rebuild with debugging information.
+
 
 
 ## Webserver Example
