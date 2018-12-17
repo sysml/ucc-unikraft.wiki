@@ -108,7 +108,7 @@ The `helloworld` application uses a very minimalistic `libc` implementation call
 
 In order to enhance the functionality provided by the Unikraft, _external_ libraries can be added to the build. In the following we want to exchange `nolibc` with [`newlib`](http://www.sourceware.org/newlib/), a standard libc implementation that you can find in various Linux distributions and embedded environments.
 
-We need to add newlib to the library includes. Edit the `Makefile` of the `helloworld` application. Please type `make properclean` before.
+We need to add newlib to the library includes. Edit the `Makefile` of the `helloworld` application. Please type `make properclean` before. This will delete the build directory (but not your configuration) and will force a full rebuild later.
 
 ```diff
 diff --git a/Makefile b/Makefile
@@ -123,21 +123,29 @@ diff --git a/Makefile b/Makefile
  all:
         @make -C $(UK_ROOT) A=$(PWD) L=$(LIBS)
 ```
-When we do now `make menuconfig`, `newlib` appears in the `Library Configuration` menu. Select it and type `make`. Unikraft's build system will download the actual sources. Our `newlib` repository consists only of glue code that is needed to port `newlib` to the Unikraft.
+When we do now `make menuconfig`, `newlib` appears in the `Library Configuration` menu. Select it, and select also `vfscore` (unfortunately this dependency is currently not automatically selected in the upstream repository). Afterwards type `make`. Unikraft's build system will download the newlib's sources and build it together with all the other Unikraft libraries and application. Our `newlib` repository consists only of glue code that is needed to port `newlib` to the Unikraft.
 
+You will notice that the built Unikernels are bigger than before. Try to run them again.
 
 ## Debugging
 
+Debugging a Unikernel can be similarly done as when debugging an application. In the following we are looking into print-based debugging and GDB.
+
 ### Print-based Debugging
+
+Unikraft supports with a print-based debug system. It can be simply activated and configured with `libukdebug`. Code that shall be debugged with this library have to explicitly use this library. The advantage is that the library is automatically removing all calls from the code as soon as you disable debug printing.
 
 ### GDB
 
-Before debugging with GDB, we must ensure that the debug symbols are generated when building Unikraft. For this you have to run `make menuconfig` again and go to the `Build Options` menu. The following need to be changed:
+With support from the virtualization platform and its toolstack (e.g., `qemu` on KVM, `xl` on Xen), a `gdb` process can be attached to the instances. In the following we will try it out with Xen.
+
+As first, we must ensure that debug symbols are generated when building Unikraft. For this you have to run `make menuconfig` again and go to the `Build Options` menu. The following needs to be changed:
 * `Optimization level`: No optimizations
 * `Debugging information`: 
   * `Debug information level`: Level 3
 * unselect `Strip final image`
 
+Type `make clean` and then `make`. We want to make sure that every object file is rebuild with debugging information.
 
 
 ## Webserver Example
