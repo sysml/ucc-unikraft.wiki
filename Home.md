@@ -187,3 +187,17 @@ If networking is working well, you can use the text-based browser `lynx` to see 
 ```bash
 $ lynx 192.168.1.100
 ```
+
+## Resources
+
+* Xen Pages and Wiki
+  * https://www.xenproject.org/developers/teams/unikraft.html
+  * https://wiki.xenproject.org/
+* Documentation
+  * http://unikraft.org
+* Mailing list:
+  * minios-devel@lists.xen.org
+* IRC channel
+  * #unikraft on Freenode
+
+Join us! ;-)
