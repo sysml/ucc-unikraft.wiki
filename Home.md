@@ -156,6 +156,6 @@ Type `make clean` and then `make`. We want to make sure that every object file i
 
 ## Webserver Example
 
-As last item we are going to build a small webserver that replies always with a single page. Go to the `webserver` application directory. As you can see, dependencies can be defined with `Config.uk`. There is actually not much left to configure. Mandatory options are greyed out in `make menuconfig`, so we can just need to select our target platforms, select network drivers, save the config, and type `make`.
+As last item we are going to build a small webserver that replies always with a single page. Go to the `webserver` application directory. As you can see, dependencies can be defined with `Config.uk`. There is actually not much left to configure. Mandatory options are locked in `make menuconfig`. We just need to select our target platforms, select network drivers, save the config, and type `make`.
 
 For now, we support virtio only. You can enable them by going to the KVM platform configuration and select `Virtio PCI device support` and `Virtio Net device`.
