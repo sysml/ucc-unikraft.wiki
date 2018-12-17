@@ -14,7 +14,7 @@ ssh root@ucc-unikraft.nlehd.de -p <PORT>
 
 You can easily build Unikraft Unikernels on your Linux host. If you have all tools and libraries installed to compile a Linux kernel you are ready to do this with Unikraft, too. Alternatively, you can directly compile Unikraft on the testing infrastructure that you got access too. It has compiler, tools, and necessary libraries pre-installed.
 
-A Unikraft build is most of the time consisting of a combination of multiple repositories. We differentiate them into: (1) Unikraft, (2) external libraries, (3) application.
+A Unikraft build is mostly consisting of a combination of multiple repositories. We differentiate them into: (1) Unikraft, (2) external libraries, (3) application.
 The build system assumes them organized in the following structure as default:
 
 ```
@@ -59,3 +59,5 @@ $> ls -sh build/
  72K helloworld_xen-x86_64
  [...]
 ```
+
+### Running
