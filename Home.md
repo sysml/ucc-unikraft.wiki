@@ -98,3 +98,13 @@ Rebuild the images with `make` and execute them. The shell prompt should not ret
 * Use `xl top` in Xen.
 
 _Note_: You can terminate the KVM and Linux Unikernel with `CTRL` + `C`. For `xen-guest` it is `CTRL` + `]`.
+
+## External Libraries
+
+## Debugging
+
+### Print-based Debugging
+
+### GDB
+
+## Webserver Example
