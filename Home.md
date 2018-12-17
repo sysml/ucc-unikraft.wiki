@@ -129,13 +129,13 @@ You will notice that the built Unikernels are bigger than before. Try to run the
 
 ## Debugging
 
-Debugging a Unikernel can be similarly done as when debugging an application. In the following we are looking into print-based debugging and [GDB](https://en.wikipedia.org/wiki/GNU_Debugger).
+Debugging a Unikernel can be similarly done as debugging an application. In the following we are looking into print-based debugging and [GDB](https://en.wikipedia.org/wiki/GNU_Debugger).
 
 ### Print-based Debugging
 
-Unikraft provides support for debug printing with the _internal_ `libukdebug` library. It can be activated with a configuration. Code needs to be instrumented but the advantage is that the library automatically removes all print calls as soon as you disable debug printing.
+Unikraft provides support for debug printing with the _internal_ `libukdebug` library. Code needs to be instrumented but the advantage is that the library automatically removes all print calls as soon as you disable debug printing.
 
-We enable them by going to `Library Configuration` and `ukdebug`. Here we can change the logging level and enable and disable various types of debugging features (e.g., assertions).
+We enable them by going to `Library Configuration` and `ukdebug`. Here we can change the logging level but also enable or disable various types of additional debugging features (e.g., assertions).
 
 * Change `Debug message level` to have the `Show all types of debug messages` value
 * Enable `Print bottom address of stack in debug messages`
@@ -156,6 +156,6 @@ Type `make clean` and then `make`. We want to make sure that every object file i
 
 ## Webserver Example
 
-As last item we are going to build a small webserver that replies always with a single page. Go to the `webserver` application directory. As you can see, dependencies can be defined with `Config.uk`. There is actually not much left to configure. Mandatory options are locked in `make menuconfig`. We just need to select our target platforms, select network drivers, save the config, and type `make`.
+As last item we are going to build a small webserver that replies with a single page. Go to the `webserver` application directory. As you can see, dependencies can be defined with `Config.uk`. There is actually not much left to configure. Mandatory options are locked in `make menuconfig`. We just need to select our target platforms, select network drivers, save the config, and type `make`.
 
 For now, we support virtio only. You can enable them by going to the KVM platform configuration and select `Virtio PCI device support` and `Virtio Net device`.
