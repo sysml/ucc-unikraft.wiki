@@ -199,5 +199,7 @@ $ lynx 192.168.1.100
   * minios-devel@lists.xen.org
 * IRC channel
   * #unikraft on Freenode
+* NEC Team
+  * http://sysml.neclab.eu/projects/unikraft
 
 Join us! ;-)
