@@ -152,13 +152,13 @@ As first, we must ensure that debug symbols are generated when building Unikraft
 * Unselect `Strip final image`
 Type `make clean` and then `make`. We want to make sure that every object file is rebuild with debugging information.
 
-Start the a guest with `xen-guest` on a Xen host in paused state and enable the GDB server option:
+Start the a guest on a Xen host in paused state and enable the GDB server option:
 ```bash
 $ xen-guest -k build/helloworld_xen-x86_64 -g 9999 -P
 ```
 
-Attach on a second terminal to the GDB server:
-```
+On a second terminal, attach `gdb` to the virtual machine:
+```bash
 $ gdb --eval-command="target remote :9999" build/helloworld_xen-x86_64
 ```
 
