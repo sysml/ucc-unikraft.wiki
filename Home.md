@@ -184,17 +184,18 @@ Continuing.
 
 [...]
 ```
+
 ## Code your own library
 Let's add some functionality to our unikernel. Create a directory `libs/mylib`, this will be the root folder of your library.
 
-As mentioned earlier, Unikraft uses kconfig system imported from linux kernel. In order to make your library selectable in the "menuconfig", create the file Config.uk with the following context:
+As mentioned earlier, Unikraft uses kconfig system imported from Linux kernel. In order to make your library selectable in the "menuconfig", create the file `Config.uk` with the following content:
 ```
 config LIBMYLIB
            bool "mylib: My awesome lib"
            default n
 ```
 
-To test if it worked, we need to tell unikraft's build system to pick this library. Go back to your `helloworld` application, and edit it's `Makefile.uk`. Earlier we added the newlib  to the `LIBS` variable. It can handle more then one library. Just put them together in one string, separated by a colon:
+To test if it worked, we need to tell unikraft's build system to pick this library. Go back to your `helloworld` application, and edit it its `Makefile.uk`. Earlier we added the newlib  to the `LIBS` variable. It can handle more then one library. Just put them together in one string, separated by a colon:
 ```
 LIBS := $(UK_LIBS)/newlib:$(UK_LIBS)/mylib
 ```
@@ -207,10 +208,11 @@ Select it and exit the configuration menu, with saving the changes. If you run `
 ```
 make[1]: *** No rule to make target '/root/demo/libs/mylib/Makefile.uk'.  Stop.
 ```
-Create one with the following context:
+
+Go back to your library directory and create one with the following content:
 
 ```
-# Register your lib in Unikraft build system
+# Register your lib to Unikraft's build system
 $(eval $(call addlib_s,libmylib,$(CONFIG_LIBMYLIB)))
 
 # Add library source code to compilation
@@ -220,7 +222,7 @@ LIBMYLIB_SRCS-y += $(LIBMYLIB_BASE)/mylib.c
 CINCLUDES-y += -I$(LIBMYLIB_BASE)/include
 ```
 And finally the library code itself:
-mylib.c:
+`mylib.c`:
 ```
 #include <uk/print.h>
 
@@ -230,7 +232,7 @@ void libmylib_api_func(void)
 }
 ```
 
-include/mylib/mylib.h:
+`include/mylib/mylib.h`:
 ```
 #ifndef __LIB_MYLIB_H__
 #define __LIB_MYLIB_H__
@@ -240,7 +242,7 @@ void libmylib_api_func(void);
 #endif /* __LIB_MYLIB_H__ */
 ```
 
-Now in your helloworld's main.c file you can `include <mylib/mylib.h>`, and call the `libmylib_api_func()`.
+Now in your helloworld's `main.c` file you can `include <mylib/mylib.h>`, and call the `libmylib_api_func()`.
 
 ## Webserver Example
 
