@@ -206,6 +206,63 @@ If networking is working well, you can use the text-based browser `lynx` to see 
 ```bash
 $ lynx 192.168.1.100
 ```
+### Code your own library
+Let's add some functionality to our unikernel. Create a directory `libs/mylib`, this will be the root folder of your library.
+
+As mentioned earlier, Unikraft uses kconfig system imported from linux kernel. In order to make your library selectable in the "menuconfig", create the file Config.uk with the following context:
+```
+config LIBMYLIB
+           bool "mylib: My awesome lib"
+           default n
+```
+
+To test if it worked, we need to tell unikraft's build system to pick this library. Go back to your `helloworld` application, and edit it's `Makefile.uk`. Earlier we added the newlib  to the `LIBS` variable. It can handle more then one library. Just put them together in one string, separated by a colon:
+```
+LIBS := $(UK_LIBS)/newlib:$(UK_LIBS)/mylib
+```
+
+Now, if you run `make menuconfig`, you can find your library under the "Library Configuration" sub-menu:
+```
+[ ] mylib: My awesome lib
+```
+Select it and exit the configuration menu, with saving the changes. If you run `make` right now, the build will produce an error about a missing `Makefile.uk`:
+```
+make[1]: *** No rule to make target '/root/demo/libs/mylib/Makefile.uk'.  Stop.
+```
+Create one with the following context:
+
+```
+# Register your lib in Unikraft build system
+$(eval $(call addlib_s,libmylib,$(CONFIG_LIBMYLIB)))
+
+# Add library source code to compilation
+LIBMYLIB_SRCS-y += $(LIBMYLIB_BASE)/mylib.c
+
+# Extend the global include paths with library's folder
+CINCLUDES-y += -I$(LIBMYLIB_BASE)/include
+```
+And finally the library code itself:
+mylib.c:
+```
+#include <uk/print.h>
+
+void libmylib_api_func(void)
+{
+        uk_pr_info("Hello from my awesome lib\n");
+}
+```
+
+include/mylib/mylib.h:
+```
+#ifndef __LIB_MYLIB_H__
+#define __LIB_MYLIB_H__
+
+void libmylib_api_func(void);
+
+#endif /* __LIB_MYLIB_H__ */
+```
+
+Now in your helloworld's main.c file you can `include <mylib/mylib.h>`, and call the `libmylib_api_func()`.
 
 ## Resources
 
