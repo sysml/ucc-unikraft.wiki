@@ -242,7 +242,7 @@ void libmylib_api_func(void);
 #endif /* __LIB_MYLIB_H__ */
 ```
 
-Now in your helloworld's `main.c` file you can `include <mylib/mylib.h>`, and call the `libmylib_api_func()`.
+Now in your helloworld's `main.c`, add `#include <mylib/mylib.h>` and call `libmylib_api_func()`.
 
 ## Webserver Example
 
