@@ -224,8 +224,7 @@ LIBMYLIB_SRCS-y += $(LIBMYLIB_BASE)/mylib.c
 # Extend the global include paths with library's folder
 CINCLUDES-y += -I$(LIBMYLIB_BASE)/include
 ```
-And finally the library code itself:
-`mylib.c`:
+And finally the library code `mylib.c`:
 ```
 #include <stdio.h>
 
