@@ -41,7 +41,10 @@ $ git checkout staging
 ```
   * lwip: [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/libs/lwip.git;a=summary)
 * Applications into a `apps` subdirectory:
-  * helloworld: [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/apps/helloworld.git;a=summary)
+  * helloworld: [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/apps/helloworld.git;a=summary). Please checkout the `staging` branch:
+```
+$ git checkout staging
+```
   * httpreply: [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/apps/httpreply.git;a=summary)
 
 Make sure that the directory structure under your workspace is exactly the same as shown in the overview ahead (e.g., call the folder of the cloned Unikraft repository `unikraft`)
