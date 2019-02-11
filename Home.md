@@ -1,4 +1,4 @@
-# UCC2018 Unikraft Tutorial
+# Unikraft Tutorial
 
 ## Testing Infrastructure
 
@@ -21,7 +21,7 @@ The build system assumes them organized in the following structure as default:
 my-workspace/
 ├── apps/
 │   └── helloworld/
-│   └── webserver/
+│   └── httpreply/
 ├── libs/
 │   ├── lwip/
 │   └── newlib/
@@ -30,7 +30,10 @@ my-workspace/
 
 Clone the following repositories with Git (`git clone <URL> <DESTINATION PATH>`):
 * Unikraft base repository directly under your workspace root: 
-  Use this [fork](https://github.com/sysml/ucc-unikraft) of the [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/unikraft.git;a=summary) for this tutorial.
+  * Unikraft: [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/unikraft.git;a=summary). Please checkout the `staging` branch:
+```
+$ git checkout staging
+```
 * External libraries into a `libs` subdirectory:
   * newlib: [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/libs/newlib.git;a=summary). Please checkout the `staging` branch:
 ```
@@ -39,7 +42,7 @@ $ git checkout staging
   * lwip: Use this [fork](https://github.com/sysml/ucc-lwip) of the [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/libs/lwip.git;a=summary)
 * Applications into a `apps` subdirectory:
   * helloworld: [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/apps/helloworld.git;a=summary)
-  * webserver: [GitHub](https://github.com/sysml/ucc-webserver)
+  * httpreply: [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/apps/httpreply.git;a=summary)
 
 Make sure that the directory structure under your workspace is exactly the same as shown in the overview ahead (e.g., call the folder of the cloned Unikraft repository `unikraft`)
 
