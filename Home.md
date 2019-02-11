@@ -140,9 +140,11 @@ Unikraft provides support for debug printing with the _internal_ `libukdebug` li
 
 We enable them by going to `Library Configuration` and `ukdebug`. Here we can change the logging level but also enable or disable various types of additional debugging features (e.g., assertions).
 
-* Change `Debug message level` to have the `Show all types of debug messages` value
-* Enable `Print bottom address of stack in debug messages`
-* Change `Message redirection` to have the `Kernel messages on debug output` value
+* Change `Kernel message level` to have the `Show all types of messages` value
+* Enable `Print bottom address of stack in messages`
+* Enable `Enable debug messages globally`
+
+As a site note: _When the last option is disabled, compilation units can enable debug messages individually. This is done by defining `UK_DEBUG` as preprocessor macro to the compiler command line. This allows selective debug investigation with the same instrumented code (`uk_pr_debug()`). You can see an example in lwip's `Makefile.uk`._
 
 ### GDB
 
