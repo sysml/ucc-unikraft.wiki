@@ -39,7 +39,7 @@ $ git checkout staging
 ```
 $ git checkout staging
 ```
-  * lwip: Use this [fork](https://github.com/sysml/ucc-lwip) of the [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/libs/lwip.git;a=summary)
+  * lwip: [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/libs/lwip.git;a=summary)
 * Applications into a `apps` subdirectory:
   * helloworld: [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/apps/helloworld.git;a=summary)
   * httpreply: [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/apps/httpreply.git;a=summary)
