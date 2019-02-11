@@ -227,11 +227,11 @@ CINCLUDES-y += -I$(LIBMYLIB_BASE)/include
 And finally the library code itself:
 `mylib.c`:
 ```
-#include <uk/print.h>
+#include <stdio.h>
 
 void libmylib_api_func(void)
 {
-        uk_pr_info("Hello from my awesome lib\n");
+        printf("Hello from my awesome lib!\n");
 }
 ```
 
