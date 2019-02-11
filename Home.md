@@ -247,15 +247,15 @@ void libmylib_api_func(void);
 
 Now in your helloworld's `main.c`, add `#include <mylib/mylib.h>` and call `libmylib_api_func()`.
 
-## Webserver Example
+## Socket Example
 
-As last task, we are going to build a small webserver that replies with a single page. It is using `lwip` for creating a socket and accepting incoming connections. Go to the `webserver` application directory. Have a look to `webserver.c`: It is a really short program and looks the same as you would write it for Linux. Its dependencies are defined within `Config.uk`. Having this, there is actually not much left to configure. Mandatory options are locked in `make menuconfig`. We just need to select our target platforms, select network drivers, save the config, and type `make`.
+As last task, we are going to build a small webserver that replies with a single page. It is using `lwip` for creating a socket and accepting incoming connections. Go to the `httpreply` application directory. Have a look to `main.c`: It is a really short program and looks the same as you would write it for Linux. Its dependencies are defined within `Config.uk`. Having this, there is actually not much left to configure. Mandatory options are locked in `make menuconfig`. We just need to select our target platforms, select network drivers, save the config, and type `make`.
 
 For now, we support virtio for networking only (but more is coming). You can enable the driver by going to the KVM platform configuration and select `Virtio PCI device support` and `Virtio Net device`.
 
 The image can be started on the KVM host. Remember to add a virtual network device attached to the bridge `virbr0`:
 ```bash
-$ kvm-guest -k build/webserver_kvm-x86_64 -b virbr0
+$ kvm-guest -k build/httpreply_kvm-x86_64 -b virbr0
 ```
 This Unikernel is asking for an IPv4 address with DHCP. Luckily a DHCP server is running on the testing nodes. It should assign 192.168.1.100 to it.
 In case you enabled `ICMP` in the `lwip` configuration, you should be able to ping the host from a second terminal.
