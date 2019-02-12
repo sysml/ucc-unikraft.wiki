@@ -270,7 +270,7 @@ For debugging, you can also try to enable `Debug messages` in `lwip` and increas
 
 If networking is working well, you can use the text-based browser `lynx` to see the web page served on a second terminal:
 ```bash
-$ lynx 192.168.1.100
+$ lynx 192.168.1.100:8123
 ```
 ## Resources
 
