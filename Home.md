@@ -49,6 +49,8 @@ $ git checkout staging
 
 Make sure that the directory structure under your workspace is exactly the same as shown in the overview ahead (e.g., call the folder of the cloned Unikraft repository `unikraft`)
 
+If you would need to create the same tree again, you can use this [[cheat sheet|Git-cheat-sheet]]. 
+
 ## Your first Unikernel
 
 ### Configuring
