@@ -251,6 +251,29 @@ void libmylib_api_func(void);
 
 Now in your helloworld's `main.c`, add `#include <mylib/mylib.h>` and call `libmylib_api_func()`.
 
+### exportsyms.uk
+
+Even though your library is working now, you might have noticed a warning message:
+```
+Warning: Definition of exported symbols for libmylib missing: /root/demo/libs/mylib/exportsyms.uk
+```
+
+This is because `Unikraft` applies scoping to every library. Only the symbols listed in `exportsyms.uk` will be visible outside of the library. If the file is missing (our current case), all the symbols are exported, but the warning is produced. 
+
+Lets create this file with only one line:
+```
+libmylib_api_func
+```
+If you compile the `helloworld` application again, you will notice that the warning is gone. To get an impression how the scoping works, edit the `exportsyms.uk` file again and an underscore (or any other character which is valid to use in the symbol name) to your exported symbol:
+```
+libmylib_api_func_
+```
+
+Syns the `libmylib_api_func` is not exported anymore, you should get now a compilation error:
+```
+sglist.c:(.text.startup+0x60): undefined reference to `libmylib_api_func'
+```
+
 ## Socket Example
 
 As last task, we are going to build a small webserver that replies with a single page. It is using `lwip` for creating a socket and accepting incoming connections. Go to the `httpreply` application directory. Have a look to `main.c`: It is a really short program and looks the same as you would write it for Linux. Its dependencies are defined within `Config.uk`. Having this, there is actually not much left to configure. Mandatory options are locked in `make menuconfig`. We just need to select our target platforms, select network drivers, save the config, and type `make`.
