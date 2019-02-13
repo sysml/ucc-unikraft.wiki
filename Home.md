@@ -262,7 +262,7 @@ Warning: Definition of exported symbols for libmylib missing: /root/demo/libs/my
 
 This is because `Unikraft` applies scoping to every library. Only the symbols listed in `exportsyms.uk` will be visible outside of the library. If the file is missing (our current case), all the symbols are exported, but the warning is produced. 
 
-Lets create this file with only one line:
+Lets create this file in the root of `mylib` with only one line:
 ```
 libmylib_api_func
 ```
