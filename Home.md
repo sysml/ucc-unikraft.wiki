@@ -149,25 +149,25 @@ We enable them by going to `Library Configuration` and `ukdebug`. Here we can ch
 * Enable `Print bottom address of stack in messages`
 * Enable `Enable debug messages globally`
 
-As a site note: _When the last option is disabled, compilation units can enable debug messages individually. This is done by defining `UK_DEBUG` as preprocessor macro to the compiler command line. This allows selective debug investigation with the same instrumented code (`uk_pr_debug()`). You can see an example in lwip's `Makefile.uk`._
+As a side note: _When the last option is disabled, compilation units can enable debug messages individually. This is done by defining `UK_DEBUG` as a preprocessor macro to the compiler command line. This allows selective debug investigation with the same instrumented code (`uk_pr_debug()`). You can see an example in lwip's `Makefile.uk`._
 
 ### GDB
 
-With support from the virtualization platform and its toolstack (e.g., `qemu` on KVM, `xl` on Xen), a `gdb` process can be attached to the instances. In the following we will try it out with Xen:
+With support from the virtualization platform and its toolstack (e.g., `qemu` on KVM, `xl` on Xen), a `gdb` process can be attached to the instances. In the following we will try it out with Xen.
 
-As first, we must ensure that debug symbols are generated when building Unikraft. For this you have to run `make menuconfig` again and go to the `Build Options` menu. The following needs to be changed:
+To start with, we must ensure that debug symbols are generated when building Unikraft. For this you have to run `make menuconfig` again and go to the `Build Options` menu. The following needs to be changed:
 * `Optimization level`: No optimizations
 * `Debugging information`: 
   * `Debug information level`: Level 3
 * Unselect `Strip final image`
-Type `make clean` and then `make`. We want to make sure that every object file is rebuild with debugging information.
+Type `make clean` and then `make`: we want to make sure that every object file is rebuilt with debugging information.
 
-Start the a guest on a Xen host in paused state and enable the GDB server option:
+Start the guest on a Xen host in paused state and enable the GDB server option:
 ```bash
 $ xen-guest -k build/helloworld_xen-x86_64 -g 9999 -P
 ```
 
-On a second terminal, attach `gdb` to the virtual machine. You can set there a breakpoint to `main()` and start the VM with `continue`:
+On a second terminal, attach `gdb` to the virtual machine. You can set a breakpoint to `main()` and start the VM with `continue`:
 ```
 $ gdb --eval-command="target remote :9999" build/helloworld_xen-x86_64
 GNU gdb (Debian 7.12-6) 7.12.0.20161007-git
@@ -195,26 +195,26 @@ Continuing.
 [...]
 ```
 
-## Code your own library
+## Code Your Own Library
 Let's add some functionality to our unikernel. Create a directory `libs/mylib`, this will be the root folder of your library.
 
-As mentioned earlier, Unikraft uses kconfig system imported from Linux kernel. In order to make your library selectable in the "menuconfig", create the file `Config.uk` with the following content:
+As mentioned earlier, Unikraft uses Linux's kconfig system imported. In order to make your library selectable in the "menuconfig", create the file `Config.uk` with the following content:
 ```
 config LIBMYLIB
            bool "mylib: My awesome lib"
            default n
 ```
 
-To test if it worked, we need to tell unikraft's build system to pick this library. Go back to your `helloworld` application, and edit it its `Makefile`. Earlier we added the newlib  to the `LIBS` variable. It can handle more then one library. Just put them together in one string, separated by a colon:
+To test if it worked, we need to tell unikraft's build system to pick this library. Go back to your `helloworld` application, and edit it its `Makefile`. Earlier we added newlib  to the `LIBS` variable, let's now add the new library:
 ```
 LIBS := $(UK_LIBS)/newlib:$(UK_LIBS)/mylib
 ```
 
-Now, if you run `make menuconfig`, you can find your library under the "Library Configuration" sub-menu:
+Now if you run `make menuconfig`, you should see your library under the "Library Configuration" sub-menu:
 ```
 [ ] mylib: My awesome lib
 ```
-Select it and exit the configuration menu, with saving the changes. If you run `make` right now, the build will produce an error about a missing `Makefile.uk`:
+Select it, exit the configuration menu, and save the changes. If you run `make` right now, the build will produce an error about a missing `Makefile.uk`:
 ```
 make[1]: *** No rule to make target '/root/demo/libs/mylib/Makefile.uk'.  Stop.
 ```
@@ -260,38 +260,38 @@ Even though your library is working now, you might have noticed a warning messag
 Warning: Definition of exported symbols for libmylib missing: /root/demo/libs/mylib/exportsyms.uk
 ```
 
-This is because `Unikraft` applies scoping to every library. Only the symbols listed in `exportsyms.uk` will be visible outside of the library. If the file is missing (our current case), all the symbols are exported, but the warning is produced. 
+This is because `Unikraft` applies scoping to every library: only the symbols listed in `exportsyms.uk` will be visible outside of the library. If the file is missing (our current case), all the symbols are exported, but the warning is produced. 
 
-Lets create this file in the root of `mylib` with only one line:
+Let's create this file in the root of `mylib` with only one line:
 ```
 libmylib_api_func
 ```
-If you compile the `helloworld` application again, you will notice that the warning is gone. To get an impression how the scoping works, edit the `exportsyms.uk` file again and an underscore (or any other character which is valid to use in the symbol name) to your exported symbol:
+If you compile the `helloworld` application again, you will notice that the warning is gone. To get an impression of how scoping works, edit the `exportsyms.uk` file again and add an underscore (or any other character which is valid to use in the symbol name) to your exported symbol:
 ```
 libmylib_api_func_
 ```
 
-Syns the `libmylib_api_func` is not exported anymore, you should get now a compilation error:
+Since `libmylib_api_func` is not exported anymore, you should now get a compilation error:
 ```
 sglist.c:(.text.startup+0x60): undefined reference to `libmylib_api_func'
 ```
 
 ## Socket Example
 
-As last task, we are going to build a small webserver that replies with a single page. It is using `lwip` for creating a socket and accepting incoming connections. Go to the `httpreply` application directory. Have a look to `main.c`: It is a really short program and looks the same as you would write it for Linux. Its dependencies are defined within `Config.uk`. Having this, there is actually not much left to configure. Mandatory options are locked in `make menuconfig`. We just need to select our target platforms, select network drivers, save the config, and type `make`.
+As a last task, we are going to build a small webserver that replies with a single page. The server uses `lwip` for creating a socket and to accept incoming connections. Go to the `httpreply` application directory. Have a look at `main.c`: it is a really short program and looks similar to what you would write as a user-space Linux program. Its dependencies are defined within `Config.uk`. Having this, there is actually not much left to configure. Mandatory options are locked in `make menuconfig`. All we need to do is to select our target platforms, select network drivers, save the config, and type `make`.
 
-For now, we support virtio for networking only (but more is coming). You can enable the driver by going to the KVM platform configuration and select `Virtio PCI device support` and `Virtio Net device`.
+For now, we support virtio for networking only (but more functionality is coming). You can enable the driver by going to the KVM platform configuration and selecting `Virtio PCI device support` and `Virtio Net device`.
 
 The image can be started on the KVM host. Remember to add a virtual network device attached to the bridge `virbr0`:
 ```bash
 $ kvm-guest -k build/httpreply_kvm-x86_64 -b virbr0
 ```
-This Unikernel is asking for an IPv4 address with DHCP. Luckily a DHCP server is running on the testing nodes. It should assign 192.168.1.100 to it.
-In case you enabled `ICMP` in the `lwip` configuration, you should be able to ping the host from a second terminal.
+This Unikernel is requesting an IPv4 address via DHCP. A DHCP server is already running on the test nodes and should assign 192.168.1.100 to the unikernel.
+In case you enabled `ICMP` in the `lwip` configuration, you should also be able to ping the host from a second terminal:
 ```bash
 $ ping 192.168.1.100
 ```
-For debugging, you can also try to enable `Debug messages` in `lwip` and increase the debug output with `libukdebug` (see Debugging chapter; we need to enabled all debug messages). With this you are able to have a deeper look to the network stack.
+For debugging, you can also try to enable `Debug messages` in `lwip` and increase debug output with `libukdebug` (see Debugging chapter; we need to have all debug messages enabled). With this enabled you can now you are able to have a deeper look to the network stack.
 
 If networking is working well, you can use the text-based browser `lynx` to see the web page served on a second terminal:
 ```bash
