@@ -205,7 +205,7 @@ config LIBMYLIB
            default n
 ```
 
-To test if it worked, we need to tell unikraft's build system to pick this library. Go back to your `helloworld` application, and edit it its `Makefile.uk`. Earlier we added the newlib  to the `LIBS` variable. It can handle more then one library. Just put them together in one string, separated by a colon:
+To test if it worked, we need to tell unikraft's build system to pick this library. Go back to your `helloworld` application, and edit it its `Makefile`. Earlier we added the newlib  to the `LIBS` variable. It can handle more then one library. Just put them together in one string, separated by a colon:
 ```
 LIBS := $(UK_LIBS)/newlib:$(UK_LIBS)/mylib
 ```
