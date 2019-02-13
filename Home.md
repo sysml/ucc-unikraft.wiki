@@ -291,7 +291,7 @@ In case you enabled `ICMP` in the `lwip` configuration, you should also be able 
 ```bash
 $ ping 192.168.1.100
 ```
-For debugging, you can also try to enable `Debug messages` in `lwip` and increase debug output with `libukdebug` (see Debugging chapter; we need to have all debug messages enabled). With this enabled you can now you are able to have a deeper look to the network stack.
+For debugging, you can also try to enable `Debug messages` in `lwip` and increase debug output with `libukdebug` (see Debugging chapter; we need to have all debug messages enabled). With this enabled you can now have a deeper look in the network stack.
 
 If networking is working well, you can use the text-based browser `lynx` to see the web page served on a second terminal:
 ```bash
